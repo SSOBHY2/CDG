@@ -1,0 +1,13 @@
+# Video to Documentation - Environment Configuration
+# Copy this file to .env and fill in your values
+
+# OpenRouter API Key (Required)
+# Get yours at: https://openrouter.ai/keys
+OPENROUTER_API_KEY=sk-or-v1-your-api-key-here
+
+# LLM Model (Optional)
+# Options:
+#   - google/gemini-flash-1.5 (recommended, fast, vision-capable)
+#   - google/gemini-pro-1.5 (more capable, slower)
+#   - google/gemini-2.0-flash-exp (experimental)
+LLM_MODEL=google/gemini-flash-1.5

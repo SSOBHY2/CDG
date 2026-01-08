@@ -1,0 +1,44 @@
+[00:00 - 00:15] Bonjour à tous, aujourd'hui on va voir comment construire une API REST avec FastAPI en Python.
+
+[00:15 - 00:45] FastAPI c'est un framework moderne, très rapide, basé sur les type hints de Python. Il génère automatiquement la documentation OpenAPI.
+
+[00:45 - 01:30] On va commencer par créer la structure du projet. On aura un dossier "app" avec les fichiers suivants: main.py pour le point d'entrée, models.py pour les modèles Pydantic, et routes.py pour les endpoints.
+
+[01:30 - 02:00] Dans main.py, on importe FastAPI et on crée l'instance de l'application:
+
+from fastapi import FastAPI
+app = FastAPI(title="Mon API", version="1.0")
+
+[02:00 - 02:45] Ensuite dans models.py, on définit nos schémas de données avec Pydantic. Par exemple pour un utilisateur:
+
+class User(BaseModel):
+    id: int
+    name: str
+    email: EmailStr
+
+[02:45 - 03:30] Les modèles Pydantic permettent la validation automatique des données entrantes. Si quelqu'un envoie un email invalide, FastAPI retourne automatiquement une erreur 422.
+
+[03:30 - 04:00] Pour les routes, on utilise les décorateurs comme @app.get, @app.post, etc. Voici un exemple de endpoint GET:
+
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    return {"user_id": user_id}
+
+[04:00 - 04:45] FastAPI supporte l'asynchrone nativement. On peut utiliser async def pour les opérations I/O:
+
+@app.get("/users")
+async def list_users():
+    users = await database.fetch_all()
+    return users
+
+[04:45 - 05:15] Pour la base de données, on peut utiliser SQLAlchemy avec l'extension async ou bien Tortoise ORM. Je préfère SQLAlchemy parce qu'il est plus mature.
+
+[05:15 - 06:00] L'architecture recommandée c'est de séparer les concerns: les routes appellent les services, les services utilisent les repositories, et les repositories interagissent avec la base de données.
+
+[06:00 - 06:30] Ça donne une architecture en couches comme ça:
+
+Routes -> Services -> Repositories -> Database
+
+[06:30 - 07:00] Pour l'authentification, on utilise généralement JWT. FastAPI a un module OAuth2 intégré qui facilite l'implémentation.
+
+[07:00 - 07:30] Voilà, c'était une introduction rapide à FastAPI. N'hésitez pas à consulter la documentation officielle qui est excellente. À bientôt!

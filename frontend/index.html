@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video → Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <div class="background-effects">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">VidDocs</span>
+            </div>
+            <div class="header-subtitle">French Video → English Documentation</div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section id="upload-section" class="section upload-section active">
+                <div class="section-inner">
+                    <h1 class="title">
+                        <span class="title-line">Transform Your</span>
+                        <span class="title-line highlight">Technical Videos</span>
+                        <span class="title-line">Into Documentation</span>
+                    </h1>
+                    
+                    <p class="description">
+                        Upload a French technical video and receive complete English documentation.
+                        No more watching hour-long tutorials — get instant, structured knowledge.
+                    </p>
+
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-zone-inner">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <div class="upload-text">
+                                <span class="upload-primary">Drop your video here</span>
+                                <span class="upload-secondary">or click to browse</span>
+                            </div>
+                            <div class="upload-formats">
+                                Supports: MP4, MOV, MKV, AVI, WebM
+                            </div>
+                            <input type="file" id="file-input" accept=".mp4,.mov,.mkv,.avi,.webm,.m4v" hidden>
+                        </div>
+                    </div>
+
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">🎙️</div>
+                            <div class="feature-text">
+                                <strong>French Transcription</strong>
+                                <span>WhisperX-powered accuracy</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🔄</div>
+                            <div class="feature-text">
+                                <strong>Smart Translation</strong>
+                                <span>Technical context preserved</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📄</div>
+                            <div class="feature-text">
+                                <strong>Rich Documentation</strong>
+                                <span>Diagrams, code, glossary</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section id="processing-section" class="section processing-section">
+                <div class="section-inner">
+                    <div class="processing-header">
+                        <div class="processing-icon">
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-core">⚡</div>
+                        </div>
+                        <h2 class="processing-title">Processing Your Video</h2>
+                        <p class="processing-subtitle" id="current-step">Initializing...</p>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                            <div class="progress-glow"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progress-percent">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="stages">
+                        <div class="stage" data-stage="1">
+                            <div class="stage-indicator"></div>
+                            <div class="stage-content">
+                                <div class="stage-title">Audio Extraction</div>
+                                <div class="stage-desc">Extracting audio track from video</div>
+                            </div>
+                        </div>
+                        <div class="stage" data-stage="2">
+                            <div class="stage-indicator"></div>
+                            <div class="stage-content">
+                                <div class="stage-title">French Transcription</div>
+                                <div class="stage-desc">Converting speech to text with timestamps</div>
+                            </div>
+                        </div>
+                        <div class="stage" data-stage="3">
+                            <div class="stage-indicator"></div>
+                            <div class="stage-content">
+                                <div class="stage-title">Translation & Analysis</div>
+                                <div class="stage-desc">Translating and extracting key information</div>
+                            </div>
+                        </div>
+                        <div class="stage" data-stage="4">
+                            <div class="stage-indicator"></div>
+                            <div class="stage-content">
+                                <div class="stage-title">Architecture Reconstruction</div>
+                                <div class="stage-desc">Understanding code and building diagrams</div>
+                            </div>
+                        </div>
+                        <div class="stage" data-stage="5">
+                            <div class="stage-indicator"></div>
+                            <div class="stage-content">
+                                <div class="stage-title">Documentation Generation</div>
+                                <div class="stage-desc">Creating final polished Markdown</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section id="result-section" class="section result-section">
+                <div class="section-inner">
+                    <div class="result-header">
+                        <div class="success-icon">✓</div>
+                        <h2 class="result-title">Documentation Ready!</h2>
+                        <p class="result-subtitle">Your video has been transformed into comprehensive documentation</p>
+                    </div>
+
+                    <div class="result-actions">
+                        <button class="btn btn-primary" id="download-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download Markdown
+                        </button>
+                        <button class="btn btn-secondary" id="new-upload-btn">
+                            Process Another Video
+                        </button>
+                    </div>
+
+                    <div class="preview-container">
+                        <div class="preview-header">
+                            <span class="preview-title">Preview</span>
+                            <button class="preview-toggle" id="toggle-preview">
+                                <span>Expand</span>
+                            </button>
+                        </div>
+                        <div class="preview-content" id="preview-content">
+                            <!-- Rendered markdown preview -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>Powered by WhisperX + GLM-4.7</span>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
